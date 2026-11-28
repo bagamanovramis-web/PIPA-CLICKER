@@ -114,11 +114,15 @@ const newRank = rank
             const sound = clickSound.cloneNode();
             sound.play().catch(() => {});
         }
-        clicks++;
-        if (Math.random() <0.0005) {
-          triggerPipaAnger();
-       }
-        totalClicks++;
+       clicks++;
+
+const angerTriggered = Math.random() < 0.0005;
+
+if (angerTriggered) {
+    triggerPipaAnger();
+}
+
+totalClicks++;
 
         localStorage.setItem("totalClicks", totalClicks);
 
@@ -151,7 +155,26 @@ const newRank = rank
     const angerSound = new Audio(
         "21775805516323 (online-audio-converter (mp3cut.net).mp3"
     );
+const angerImage = "./Сердитый волнистый попугай в красном наряде (1).webp";
 
+const testImage = new Image();
+testImage.onload = () => {
+    const pipaButton = document.querySelector(".pipa-button img");
+    if (!pipaButton) return;
+
+    const originalImage = pipaButton.src;
+    pipaButton.src = angerImage;
+
+    setTimeout(() => {
+        pipaButton.src = originalImage;
+    }, 2000);
+};
+
+testImage.onerror = () => {
+    console.error("Не удалось загрузить сердитую Пипу!");
+};
+
+testImage.src = angerImage;
     if (soundEnabled) {
         angerSound.play().catch(() => {});
     }
