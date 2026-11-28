@@ -147,20 +147,33 @@ const newRank = rank
         }
     };
  // Шанс события «Гнев Пипы» — 0,05%
-       function triggerPipaAnger() {
-          const angerSound = new Audio ("21775805516323 (online-audio-converter (mp3cut.net).mp3");
-          angerSound.play().catch(() => {});
-const angerImage = "./Сердитый волнистый попугай в красном наряде (1).webp";
-         const pipaButton = document.querySelector(".pipa-button img");
-const originalImage = pipaButton.src;
-pipaButton.src = angerImage;
-          clicks = Math.max(0, clicks - 1000);
-          localStorage.setItem("clicks", clicks);
-          scoreElement.textContent = clicks;
-          setTimeout(() => {
-             pipaButton.src = originalImage;
-          }, 2000);
-       }
+      function triggerPipaAnger() {
+    const angerSound = new Audio(
+        "21775805516323 (online-audio-converter (mp3cut.net).mp3"
+    );
+
+    if (soundEnabled) {
+        angerSound.play().catch(() => {});
+    }
+
+    const angerImage = "./Сердитый волнистый попугай в красном наряде (1).webp";
+    const pipaButton = document.querySelector(".pipa-button img");
+
+    if (!pipaButton) return;
+
+    const originalImage = pipaButton.src;
+
+    pipaButton.src = angerImage;
+
+    clicks = Math.max(0, clicks - 1000);
+
+    localStorage.setItem("clicks", clicks);
+    scoreElement.textContent = clicks;
+
+    setTimeout(() => {
+        pipaButton.src = originalImage;
+    }, 2000);
+}
     /* =========================
        СБРОС КЛИКОВ
     ========================= */
