@@ -175,19 +175,18 @@ pipaButton.src = angerImage;
     /* =========================
        СМЕНА ФОНА
     ========================= */
+const backgrounds = ["blue", "white", "purple", "feathers", "yellow", "cere"];
+let currentBackground = 0;
 
-    const backgrounds = ["blue", "white", "purple", "feathers"];
-    let currentBackground = 0;
+window.changeBackground = function() {
+    currentBackground++;
 
-    window.changeBackground = function() {
-        currentBackground++;
+    if (currentBackground >= backgrounds.length) {
+        currentBackground = 0;
+    }
 
-        if (currentBackground >= backgrounds.length) {
-            currentBackground = 0;
-        }
-
-        document.body.className = backgrounds[currentBackground];
-    };
+    document.body.className = backgrounds[currentBackground];
+};
 
     /* =========================
        ПРОМОКОДЫ
