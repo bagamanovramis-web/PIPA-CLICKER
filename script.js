@@ -151,30 +151,11 @@ totalClicks++;
         }
     };
  // Шанс события «Гнев Пипы» — 0,05%
-      function triggerPipaAnger() {
+     function triggerPipaAnger() {
     const angerSound = new Audio(
         "21775805516323 (online-audio-converter (mp3cut.net).mp3"
     );
-const angerImage = "./Сердитый волнистый попугай в красном наряде (1).webp";
 
-const testImage = new Image();
-testImage.onload = () => {
-    const pipaButton = document.querySelector(".pipa-button img");
-    if (!pipaButton) return;
-
-    const originalImage = pipaButton.src;
-    pipaButton.src = angerImage;
-
-    setTimeout(() => {
-        pipaButton.src = originalImage;
-    }, 2000);
-};
-
-testImage.onerror = () => {
-    console.error("Не удалось загрузить сердитую Пипу!");
-};
-
-testImage.src = angerImage;
     if (soundEnabled) {
         angerSound.play().catch(() => {});
     }
@@ -186,16 +167,25 @@ testImage.src = angerImage;
 
     const originalImage = pipaButton.src;
 
-    pipaButton.src = angerImage;
+    const testImage = new Image();
 
-    clicks = Math.max(0, clicks - 1000);
+    testImage.onload = () => {
+        pipaButton.src = angerImage;
 
-    localStorage.setItem("clicks", clicks);
-    scoreElement.textContent = clicks;
+        clicks = Math.max(0, clicks - 1000);
+        localStorage.setItem("clicks", clicks);
+        scoreElement.textContent = clicks;
 
-    setTimeout(() => {
-        pipaButton.src = originalImage;
-    }, 2000);
+        setTimeout(() => {
+            pipaButton.src = originalImage;
+        }, 2000);
+    };
+
+    testImage.onerror = () => {
+        console.error("Не удалось загрузить сердитую Пипу!");
+    };
+
+    testImage.src = angerImage;
 }
     /* =========================
        СБРОС КЛИКОВ
