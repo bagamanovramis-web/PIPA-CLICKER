@@ -116,7 +116,7 @@ const newRank = rank
         }
        clicks++;
 
-const angerTriggered = Math.random() < 1;
+const angerTriggered = Math.random() < 0.0005;
 
 if (angerTriggered) {
     triggerPipaAnger();
