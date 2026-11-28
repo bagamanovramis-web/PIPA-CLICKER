@@ -110,14 +110,14 @@ const newRank = rank
     ========================= */
 
     window.clickButton = function() {
-        if (Math.random() <0.0005) {
-          triggerPipaAnger();
-       }
         if (soundEnabled) {
             const sound = clickSound.cloneNode();
             sound.play().catch(() => {});
         }
         clicks++;
+        if (Math.random() <0.0005) {
+          triggerPipaAnger();
+       }
         totalClicks++;
 
         localStorage.setItem("totalClicks", totalClicks);
