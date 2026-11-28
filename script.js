@@ -150,7 +150,7 @@ const newRank = rank
        function triggerPipaAnger() {
           const angerSound = new Audio ("21775805516323 (online-audio-converter (mp3cut.net).mp3");
           angerSound.play().catch(() => {});
-          const angerImage = "Сердитый волнистый попугай в красном наряде (1).webp";
+const angerImage = "./Сердитый волнистый попугай в красном наряде (1).webp";
          const pipaButton = document.querySelector(".pipa-button img");
 const originalImage = pipaButton.src;
 pipaButton.src = angerImage;
