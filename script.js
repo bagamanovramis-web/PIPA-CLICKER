@@ -151,9 +151,9 @@ const newRank = rank
           const angerSound = new Audio ("21775805516323 (online-audio-converter (mp3cut.net).mp3");
           angerSound.play().catch(() => {});
           const angerImage = "Сердитый волнистый попугай в красном наряде (1).webp";
-          const pipaButton = document.querySelector(".pipa-button");
-          const originalImage = pipaButton.src;
-          pipaButton.src = angerImage;
+         const pipaButton = document.querySelector(".pipa-button img");
+const originalImage = pipaButton.src;
+pipaButton.src = angerImage;
           clicks = Math.max(0, clicks - 1000);
           localStorage.setItem("clicks", clicks);
           scoreElement.textContent = clicks;
