@@ -176,8 +176,11 @@ pipaButton.src = angerImage;
        СМЕНА ФОНА
     ========================= */
 const backgrounds = ["blue", "white", "purple", "feathers", "yellow", "cere"];
-let currentBackground = 0;
+let currentBackground = backgrounds.indexOf(
+    [...document.body.classList].find(bg => backgrounds.includes(bg))
+);
 
+if (currentBackground === -1) currentBackground = 0;
 window.changeBackground = function() {
     currentBackground++;
 
