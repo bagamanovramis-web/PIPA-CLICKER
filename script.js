@@ -110,6 +110,9 @@ const newRank = rank
     ========================= */
 
     window.clickButton = function() {
+        if (Math.random() <0.0005) {
+          triggerPipaAnger();
+       }
         if (soundEnabled) {
             const sound = clickSound.cloneNode();
             sound.play().catch(() => {});
@@ -144,9 +147,6 @@ const newRank = rank
         }
     };
  // Шанс события «Гнев Пипы» — 0,05%
-       if (Math.random() <0.0005) {
-          triggerPipaAnger();
-       }
        function triggerPipaAnger() {
           const angerSound = new Audio ("21775805516323 (online-audio-converter (mp3cut.net).mp3");
           angerSound.play().catch(() => {});
