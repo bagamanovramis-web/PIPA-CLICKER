@@ -152,7 +152,7 @@ totalClicks++;
     };
 // ГНЕВ ПИПЫ — загрузка картинки и функция события
 const angerImage = new Image();
-angerImage.src = "./Сердитый волнистый попугай в красном наряде (1).webp";
+angerImage.src = "./Сердитый волнистый попугай в красном наряде (1).png";
 
 function triggerPipaAnger() {
     const pipaButton = document.querySelector(".pipa-button img");
