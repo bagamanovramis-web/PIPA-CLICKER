@@ -31,6 +31,8 @@
             </a>
 
             <button id="backgroundButton" onclick="changeBackground()">Сменить фон</button>
+
+            <button id="shopButton" onclick="openShop()">🛒 Магазин</button>
         </div>
 
         <div class="game">
@@ -50,7 +52,7 @@
             </p>
 
             <div id="rankNotification" class="rank-notification">
-              <strong id="rankNotificationTitle">🎉 НОВОЕ ЗВАНИЕ!</strong>
+                <strong id="rankNotificationTitle">🎉 НОВОЕ ЗВАНИЕ!</strong>
                 <span id="rankNotificationText"></span>
             </div>
         </div>
@@ -73,6 +75,7 @@
 
 <button id="settingsButton" class="settings-button">⚙️</button>
 
+<!-- НАСТРОЙКИ -->
 <div id="settingsModal" class="settings-modal">
     <div class="settings-content">
         <h2 id="settingsTitle">⚙️ Настройки</h2>
@@ -94,6 +97,49 @@
     </div>
 </div>
 
+<!-- МАГАЗИН -->
+<div id="shopModal" class="shop-modal">
+    <div class="shop-content">
+        <button class="shop-close" onclick="closeShop()">✖</button>
+
+        <h2 id="shopTitle">🛒 Магазин Пипы</h2>
+
+        <p id="shopBalance">
+            💰 Твои клики: <span id="shopCoins">0</span>
+        </p>
+
+        <div class="shop-tabs">
+            <button class="shop-tab active" onclick="showShopTab('upgrades', this)">
+                ⚡ Улучшения
+            </button>
+
+            <button class="shop-tab" onclick="showShopTab('skins', this)">
+                🎨 Скины
+            </button>
+
+            <button class="shop-tab" onclick="showShopTab('decorations', this)">
+                🎀 Украшения
+            </button>
+        </div>
+
+        <div id="shopUpgrades" class="shop-section">
+            <h3>⚡ Улучшения</h3>
+            <p>Здесь появятся улучшения для кликера!</p>
+        </div>
+
+        <div id="shopSkins" class="shop-section" style="display: none;">
+            <h3>🎨 Скины</h3>
+            <p>Здесь появятся новые образы Пипы!</p>
+        </div>
+
+        <div id="shopDecorations" class="shop-section" style="display: none;">
+            <h3>🎀 Украшения</h3>
+            <p>Здесь появятся украшения для Пипы!</p>
+        </div>
+    </div>
+</div>
+
+<!-- НАГРАДА КОРОЛЕВЫ -->
 <div id="queenModal" class="queen-modal">
     <div class="queen-content">
         <h2 id="queenTitle">👑 КОРОЛЕВА ПИПА ПОЗДРАВЛЯЕТ ТЕБЯ!</h2>
