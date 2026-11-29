@@ -294,6 +294,64 @@ window.activatePromo = function() {
     showPromoMessage(promoCodes[code].message);
     input.value = "";
 };
+   /* =========================
+   МАГАЗИН ПИПЫ
+========================= */
+
+// Открыть магазин
+window.openShop = function() {
+    const shop = document.getElementById("shopModal");
+    const coins = document.getElementById("shopCoins");
+    const firstTab = document.querySelector(".shop-tab");
+
+    if (!shop) return;
+
+    if (coins) {
+        coins.textContent = clicks;
+    }
+
+    shop.style.display = "flex";
+
+    if (firstTab) {
+        showShopTab("upgrades", firstTab);
+    }
+};
+
+// Закрыть магазин
+window.closeShop = function() {
+    const shop = document.getElementById("shopModal");
+
+    if (shop) {
+        shop.style.display = "none";
+    }
+};
+
+// Переключение вкладок
+window.showShopTab = function(tab, button) {
+    const sections = {
+        upgrades: document.getElementById("shopUpgrades"),
+        skins: document.getElementById("shopSkins"),
+        decorations: document.getElementById("shopDecorations")
+    };
+
+    Object.values(sections).forEach(section => {
+        if (section) {
+            section.style.display = "none";
+        }
+    });
+
+    if (sections[tab]) {
+        sections[tab].style.display = "block";
+    }
+
+    document.querySelectorAll(".shop-tab").forEach(tabButton => {
+        tabButton.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+};
 }
 /* =========================
    МИНИ-ИГРА
