@@ -1098,3 +1098,7 @@ body.red-pack #promoActivate {
     color: white;
     border: none;
 }
+body.red-pack .parrot-emoji {
+    -webkit-text-fill-color: initial;
+    background: none;
+}
