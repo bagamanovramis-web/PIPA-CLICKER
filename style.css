@@ -179,12 +179,12 @@ body.purple {
 body.yellow {
     background: linear-gradient(
         135deg,
-        #f8edc9,
-        #efd69a,
-        #d9b879
+        #fffdf2 0%,
+        #ffdf45 20%,
+        #ffc107 60%,
+        #e99b00 100%
     );
 }
-
 body.cere {
     background: linear-gradient(
         135deg,
