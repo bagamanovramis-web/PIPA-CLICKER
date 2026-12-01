@@ -141,9 +141,13 @@ totalClicks++;
         const pipaButton = document.querySelector(".pipa-button");
 
         if (pipaButton) {
-            const plus = document.createElement("span");
-            plus.className = "plus-one";
-            plus.textContent = "+1";
+           const plus = document.createElement("span");
+plus.className = "plus-one";
+plus.textContent = "+1";
+
+// Случайное направление: влево или вправо
+const direction = Math.random() < 0.5 ? -1 : 1;
+plus.style.setProperty("--fly-x", direction * 70 + "px");
 
             pipaButton.appendChild(plus);
 
