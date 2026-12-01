@@ -301,16 +301,16 @@ window.activatePromo = function() {
 
 const skins = [
     {
-        id: "newyear",
-        name: "🎄 Новогодняя Пипа",
-        price: 10000,
-        image: "circular-glossy-button-badge-3-transparent.png"
-    },
-    {
         id: "cool",
         name: "😎 Крутая Пипа",
         price: 5000,
         image: "circular-glossy-button-badge-transparent.png"
+    },
+    {
+        id: "newyear",
+        name: "🎄 Новогодняя Пипа",
+        price: 10000,
+        image: "circular-glossy-button-badge-3-transparent.png"
     },
     {
         id: "cyberpunk",
