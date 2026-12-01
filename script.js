@@ -301,6 +301,7 @@ window.activatePromo = function() {
     input.value = "";
 };
  
+
 /* =========================
    МАГАЗИН СКИНОВ ПИПЫ
 ========================= */
@@ -337,7 +338,8 @@ let purchasedSkins = JSON.parse(
 );
 
 let activeSkin = localStorage.getItem("activeSkin") || "default";
-   // Украшения
+
+// Украшения
 let purchasedDecorations = JSON.parse(
     localStorage.getItem("purchasedDecorations") || "[]"
 );
@@ -376,60 +378,7 @@ function renderSkins() {
     if (balance) {
         balance.textContent = clicks;
     }
-// Карточки украшений
-function renderDecorations() {
-    const container = document.getElementById("shopDecorations");
-    const balance = document.getElementById("shopCoins");
 
-    if (!container) return;
-
-    if (balance) balance.textContent = clicks;
-
-    const owned = purchasedDecorations.includes("plus-one");
-    const active = activeDecoration === "plus-one";
-
-    container.innerHTML = `
-        <h3>🎀 Украшения Пипы</h3>
-
-        <div class="skin-grid">
-            <div class="skin-card">
-                <div class="decoration-preview">+1</div>
-                <h4>✨ Летящие +1</h4>
-                <p>5 000 кликов</p>
-
-                <button id="plusOneButton" ${active ? "disabled" : ""}>
-                    ${active ? "Надето" : owned ? "Надеть" : "Купить"}
-                </button>
-            </div>
-        </div>
-    `;
-
-    document.getElementById("plusOneButton").addEventListener("click", () => {
-        if (purchasedDecorations.includes("plus-one")) {
-            activeDecoration = active ? "none" : "plus-one";
-        } else {
-            if (clicks < 5000) {
-                alert("❌ Недостаточно кликов!");
-                return;
-            }
-
-            clicks -= 5000;
-            purchasedDecorations.push("plus-one");
-            activeDecoration = "plus-one";
-
-            localStorage.setItem("clicks", clicks);
-            localStorage.setItem(
-                "purchasedDecorations",
-                JSON.stringify(purchasedDecorations)
-            );
-
-            scoreElement.textContent = clicks;
-        }
-
-        localStorage.setItem("activeDecoration", activeDecoration);
-        renderDecorations();
-    });
-}
     const allSkins = [
         {
             id: "default",
@@ -495,7 +444,6 @@ function renderDecorations() {
             }
 
             clicks -= skin.price;
-
             purchasedSkins.push(id);
 
             localStorage.setItem("clicks", clicks);
@@ -511,6 +459,67 @@ function renderDecorations() {
     });
 }
 
+// Карточки украшений
+function renderDecorations() {
+    const container = document.getElementById("shopDecorations");
+    const balance = document.getElementById("shopCoins");
+
+    if (!container) return;
+
+    if (balance) balance.textContent = clicks;
+
+    const owned = purchasedDecorations.includes("plus-one");
+    const active = activeDecoration === "plus-one";
+
+    container.innerHTML = `
+        <h3>🎀 Украшения Пипы</h3>
+
+        <div class="skin-grid">
+            <div class="skin-card">
+                <div class="decoration-preview">+1</div>
+                <h4>✨ Летящие +1</h4>
+                <p>5 000 кликов</p>
+
+                <button id="plusOneButton">
+                    ${!owned ? "Купить" : active ? "Снять" : "Надеть"}
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("plusOneButton").addEventListener("click", () => {
+
+        if (purchasedDecorations.includes("plus-one")) {
+
+            activeDecoration = active ? "none" : "plus-one";
+
+        } else {
+
+            if (clicks < 5000) {
+                alert("❌ Недостаточно кликов!");
+                return;
+            }
+
+            clicks -= 5000;
+            purchasedDecorations.push("plus-one");
+            activeDecoration = "plus-one";
+
+            localStorage.setItem("clicks", clicks);
+
+            localStorage.setItem(
+                "purchasedDecorations",
+                JSON.stringify(purchasedDecorations)
+            );
+
+            scoreElement.textContent = clicks;
+        }
+
+        localStorage.setItem("activeDecoration", activeDecoration);
+
+        renderDecorations();
+    });
+}
+
 // Открытие магазина
 window.openShop = function() {
     const shop = document.getElementById("shopModal");
@@ -520,8 +529,12 @@ window.openShop = function() {
     shop.style.display = "flex";
 
     renderSkins();
-   renderDecorations();
-   showShopTab("skins", document.querySelectorAll(".shop-tab")[1]);
+    renderDecorations();
+
+    showShopTab(
+        "skins",
+        document.querySelectorAll(".shop-tab")[1]
+    );
 };
 
 // Закрытие магазина
@@ -562,7 +575,7 @@ if (!purchasedSkins.includes(activeSkin)) {
 }
 
 applySkin(activeSkin);
-}
+
 /* =========================
    МИНИ-ИГРА
 ========================= */
