@@ -188,7 +188,7 @@ if (scoreElement && recordElement) {
         scoreElement.textContent = clicks;
 
         // Украшение «Летящие +1»
-        if (activeDecoration === "plus-one") {
+       activeDecoration.includes("plus-one")
             const pipaButton = document.querySelector(".pipa-button");
 
             if (pipaButton) {
@@ -377,12 +377,27 @@ if (scoreElement && recordElement) {
         localStorage.getItem("purchasedDecorations") || "[]"
     );
 
-    let activeDecoration = localStorage.getItem("activeDecoration") || "none";
+  let savedDecoration = localStorage.getItem("activeDecoration");
+let activeDecoration = [];
 
-    // Проверка сохранённого украшения
-    if (!purchasedDecorations.includes(activeDecoration)) {
-        activeDecoration = "none";
+try {
+    const parsed = JSON.parse(savedDecoration);
+
+    if (Array.isArray(parsed)) {
+        activeDecoration = parsed;
+    } else if (savedDecoration && savedDecoration !== "none") {
+        activeDecoration = [savedDecoration];
     }
+} catch {
+    if (savedDecoration && savedDecoration !== "none") {
+        activeDecoration = [savedDecoration];
+    }
+}
+
+// Проверка сохранённых украшений
+activeDecoration = activeDecoration.filter(item =>
+    purchasedDecorations.includes(item)
+);
 
     /* =========================
        ПОЛУЧЕНИЕ ИЗОБРАЖЕНИЯ
