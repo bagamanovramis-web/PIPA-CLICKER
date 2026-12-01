@@ -1109,3 +1109,9 @@ body.red-pack #rankNotification * {
     -webkit-text-fill-color: initial;
     color: inherit;
 }
+/* Кнопка магазина в RED PACK */
+body.red-pack #shopButton {
+    background: linear-gradient(135deg, #7f1d1d, #dc2626, #fb7185);
+    color: white;
+    border: none;
+}
