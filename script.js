@@ -140,20 +140,22 @@ totalClicks++;
 
         const pipaButton = document.querySelector(".pipa-button");
 
-        if (pipaButton) {
-           const plus = document.createElement("span");
-plus.className = "plus-one";
-plus.textContent = "+1";
+    if (activeDecoration === "plus-one") {
+    const pipaButton = document.querySelector(".pipa-button");
 
-// Случайное направление: влево или вправо
-const direction = Math.random() < 0.5 ? -1 : 1;
-plus.style.setProperty("--fly-x", direction * 70 + "px");
+    if (pipaButton) {
+        const plus = document.createElement("span");
+        plus.className = "plus-one";
+        plus.textContent = "+1";
 
-            pipaButton.appendChild(plus);
+        const direction = Math.random() < 0.5 ? -1 : 1;
+        plus.style.setProperty("--fly-x", direction * 70 + "px");
 
-            setTimeout(() => plus.remove(), 700);
-        }
-    };
+        pipaButton.appendChild(plus);
+
+        setTimeout(() => plus.remove(), 1000);
+    }
+}
 // ГНЕВ ПИПЫ — загрузка картинки и функция события
 const angerImage = new Image();
 angerImage.src = "./Сердитый волнистый попугай в красном наряде (1).png";
