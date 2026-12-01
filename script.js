@@ -518,6 +518,7 @@ window.openShop = function() {
     shop.style.display = "flex";
 
     renderSkins();
+   renderDecorations();
    showShopTab("skins", document.querySelectorAll(".shop-tab")[1]);
 };
 
