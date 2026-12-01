@@ -179,13 +179,27 @@ body.purple {
 body.yellow {
     background: linear-gradient(
         135deg,
-        #fff8dc,
-        #ffe082,
-        #f6bd60
+        #fef3c7,
+        #fcd98b,
+        #eab676
     );
 }
+
 body.cere {
-    background: linear-gradient(135deg, #ffffff, #bfdbfe, #60a5fa);
+    background: linear-gradient(
+        135deg,
+        #dbeafe,
+        #bfdbfe,
+        #60a5fa
+    );
+}
+body.pink {
+    background: linear-gradient(
+        135deg,
+        #fce7f3,
+        #f9a8d4,
+        #c084fc
+    );
 }
 /* АНИМАЦИЯ +1 */
 
