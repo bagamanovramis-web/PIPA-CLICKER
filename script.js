@@ -303,13 +303,13 @@ const skins = [
     {
         id: "newyear",
         name: "🎄 Новогодняя Пипа",
-        price: 5000,
+        price: 10000,
         image: "circular-glossy-button-badge-3-transparent.png"
     },
     {
         id: "cool",
         name: "😎 Крутая Пипа",
-        price: 10000,
+        price: 5000,
         image: "circular-glossy-button-badge-transparent.png"
     },
     {
@@ -321,7 +321,7 @@ const skins = [
     {
         id: "queen",
         name: "👑 Королева Пипа",
-        price: 50000,
+        price: 67000,
         image: "royal-budgie-crown-transparent.png"
     }
 ];
@@ -455,7 +455,7 @@ window.openShop = function() {
     shop.style.display = "flex";
 
     renderSkins();
-    showShopTab("upgrades", document.querySelector(".shop-tab"));
+   showShopTab("skins", document.querySelectorAll(".shop-tab")[1]);
 };
 
 // Закрытие магазина
