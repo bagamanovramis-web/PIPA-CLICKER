@@ -294,30 +294,171 @@ window.activatePromo = function() {
     showPromoMessage(promoCodes[code].message);
     input.value = "";
 };
-   /* =========================
-   МАГАЗИН ПИПЫ
+ 
+/* =========================
+   МАГАЗИН СКИНОВ ПИПЫ
 ========================= */
 
-// Открыть магазин
+const skins = [
+    {
+        id: "newyear",
+        name: "🎄 Новогодняя Пипа",
+        price: 5000,
+        image: "circular-glossy-button-badge-3-transparent.png"
+    },
+    {
+        id: "cool",
+        name: "😎 Крутая Пипа",
+        price: 10000,
+        image: "circular-glossy-button-badge-transparent.png"
+    },
+    {
+        id: "cyberpunk",
+        name: "💜 Киберпанк Пипа",
+        price: 20000,
+        image: "cool-cyberpunk-style-light-blue-transparent.png"
+    },
+    {
+        id: "queen",
+        name: "👑 Королева Пипа",
+        price: 50000,
+        image: "royal-budgie-crown-transparent.png"
+    }
+];
+
+let purchasedSkins = JSON.parse(
+    localStorage.getItem("purchasedSkins") || '["default"]'
+);
+
+let activeSkin = localStorage.getItem("activeSkin") || "default";
+
+// Получение изображения
+function getSkinImage(id) {
+    if (id === "default") return "button_transparent.png";
+
+    const skin = skins.find(item => item.id === id);
+    return skin ? skin.image : "button_transparent.png";
+}
+
+// Применение скина
+function applySkin(id) {
+    activeSkin = id;
+    localStorage.setItem("activeSkin", id);
+
+    const image = document.querySelector(".pipa-button img");
+
+    if (image) {
+        image.src = getSkinImage(id);
+    }
+
+    renderSkins();
+}
+
+// Карточки скинов
+function renderSkins() {
+    const container = document.getElementById("shopSkins");
+    const balance = document.getElementById("shopCoins");
+
+    if (!container) return;
+
+    if (balance) {
+        balance.textContent = clicks;
+    }
+
+    const allSkins = [
+        {
+            id: "default",
+            name: "🐦 Обычная Пипа",
+            price: 0,
+            image: "button_transparent.png"
+        },
+        ...skins
+    ];
+
+    container.innerHTML = `
+        <h3>🎨 Скины Пипы</h3>
+        <div class="skin-grid">
+            ${allSkins.map(skin => {
+                const owned = purchasedSkins.includes(skin.id);
+                const active = activeSkin === skin.id;
+
+                let buttonText;
+
+                if (active) {
+                    buttonText = "Надет";
+                } else if (owned) {
+                    buttonText = "Надеть";
+                } else {
+                    buttonText = "Купить";
+                }
+
+                return `
+                    <div class="skin-card">
+                        <img src="${skin.image}" alt="${skin.name}">
+                        <h4>${skin.name}</h4>
+                        <p>
+                            ${skin.price === 0
+                                ? "Бесплатно"
+                                : skin.price.toLocaleString("ru-RU") + " кликов"}
+                        </p>
+                        <button
+                            class="skin-action"
+                            data-skin="${skin.id}"
+                            ${active ? "disabled" : ""}
+                        >
+                            ${buttonText}
+                        </button>
+                    </div>
+                `;
+            }).join("")}
+        </div>
+    `;
+
+    container.querySelectorAll(".skin-action").forEach(button => {
+        button.addEventListener("click", () => {
+            const id = button.dataset.skin;
+            const skin = skins.find(item => item.id === id);
+
+            if (purchasedSkins.includes(id)) {
+                applySkin(id);
+                return;
+            }
+
+            if (!skin || clicks < skin.price) {
+                alert("❌ Недостаточно кликов!");
+                return;
+            }
+
+            clicks -= skin.price;
+
+            purchasedSkins.push(id);
+
+            localStorage.setItem("clicks", clicks);
+            localStorage.setItem(
+                "purchasedSkins",
+                JSON.stringify(purchasedSkins)
+            );
+
+            scoreElement.textContent = clicks;
+
+            applySkin(id);
+        });
+    });
+}
+
+// Открытие магазина
 window.openShop = function() {
     const shop = document.getElementById("shopModal");
-    const coins = document.getElementById("shopCoins");
-    const firstTab = document.querySelector(".shop-tab");
 
     if (!shop) return;
 
-    if (coins) {
-        coins.textContent = clicks;
-    }
-
     shop.style.display = "flex";
 
-    if (firstTab) {
-        showShopTab("upgrades", firstTab);
-    }
+    renderSkins();
+    showShopTab("upgrades", document.querySelector(".shop-tab"));
 };
 
-// Закрыть магазин
+// Закрытие магазина
 window.closeShop = function() {
     const shop = document.getElementById("shopModal");
 
@@ -335,24 +476,27 @@ window.showShopTab = function(tab, button) {
     };
 
     Object.values(sections).forEach(section => {
-        if (section) {
-            section.style.display = "none";
-        }
+        if (section) section.style.display = "none";
     });
 
     if (sections[tab]) {
         sections[tab].style.display = "block";
     }
 
-    document.querySelectorAll(".shop-tab").forEach(tabButton => {
-        tabButton.classList.remove("active");
+    document.querySelectorAll(".shop-tab").forEach(item => {
+        item.classList.remove("active");
     });
 
-    if (button) {
-        button.classList.add("active");
-    }
+    if (button) button.classList.add("active");
 };
+
+// Восстановление выбранного скина
+if (!purchasedSkins.includes(activeSkin)) {
+    activeSkin = "default";
 }
+
+applySkin(activeSkin);
+
 /* =========================
    МИНИ-ИГРА
 ========================= */
