@@ -543,7 +543,7 @@ if (scoreElement && recordElement) {
 
                     <p>5 000 кликов</p>
 
-                    <button id="plusOneButton">
+                   <button id="plusOneButton" class="decoration-button">
                         ${!owned ? "Купить" : active ? "Снять" : "Надеть"}
                     </button>
                 </div>
