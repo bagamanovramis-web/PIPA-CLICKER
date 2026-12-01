@@ -1054,25 +1054,14 @@ body.feathers {
     transform: scale(0.96);
 }
 /* =========================
-   ПАК КРАСНЫЙ ГРАДИЕНТ
+   RED PACK
 ========================= */
 
-body.red-gradient button:not(.pipa-button) {
-    background: linear-gradient(
-        135deg,
-        #7f1d1d,
-        #dc2626,
-        #fb7185
-    );
-    color: white;
-    border: none;
-    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
-}
-
-body.red-gradient h1,
-body.red-gradient h2,
-body.red-gradient h3,
-body.red-gradient h4 {
+body.red-pack .game h1,
+body.red-pack .about h2,
+body.red-pack .version,
+body.red-pack .game p,
+body.red-pack .game h2 {
     background: linear-gradient(
         135deg,
         #991b1b,
@@ -1082,4 +1071,29 @@ body.red-gradient h4 {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+}
+
+body.red-pack .controls button,
+body.red-pack .feed-button,
+body.red-pack .shop-button,
+body.red-pack .stats-button,
+body.red-pack .settings-button {
+    background: linear-gradient(
+        135deg,
+        #7f1d1d,
+        #dc2626,
+        #fb7185
+    );
+    color: white;
+    border: none;
+}
+body.red-pack #promoActivate {
+    background: linear-gradient(
+        135deg,
+        #7f1d1d,
+        #dc2626,
+        #fb7185
+    );
+    color: white;
+    border: none;
 }
