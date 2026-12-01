@@ -187,8 +187,8 @@ if (scoreElement && recordElement) {
         localStorage.setItem("clicks", clicks);
         scoreElement.textContent = clicks;
 
-        // Украшение «Летящие +1»
-       activeDecoration.includes("plus-one")
+               // Украшение «Летящие +1»
+        if (activeDecoration.includes("plus-one")) {
             const pipaButton = document.querySelector(".pipa-button");
 
             if (pipaButton) {
@@ -209,7 +209,6 @@ if (scoreElement && recordElement) {
                 setTimeout(() => plus.remove(), 1000);
             }
         }
-    };
 
     /* =========================
        СБРОС КЛИКОВ
