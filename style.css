@@ -1013,3 +1013,29 @@ body.feathers {
         grid-template-columns: 1fr;
     }
 }
+/* =========================
+   КНОПКА КУПИТЬ +1
+========================= */
+
+.decoration-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.decoration-button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+}
+
+.decoration-button:active {
+    transform: scale(0.96);
+}
