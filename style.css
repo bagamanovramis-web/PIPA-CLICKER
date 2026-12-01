@@ -1053,3 +1053,33 @@ body.feathers {
 .decoration-button:active {
     transform: scale(0.96);
 }
+/* =========================
+   ПАК КРАСНЫЙ ГРАДИЕНТ
+========================= */
+
+body.red-gradient button:not(.pipa-button) {
+    background: linear-gradient(
+        135deg,
+        #7f1d1d,
+        #dc2626,
+        #fb7185
+    );
+    color: white;
+    border: none;
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+}
+
+body.red-gradient h1,
+body.red-gradient h2,
+body.red-gradient h3,
+body.red-gradient h4 {
+    background: linear-gradient(
+        135deg,
+        #991b1b,
+        #ef4444,
+        #fb7185
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
