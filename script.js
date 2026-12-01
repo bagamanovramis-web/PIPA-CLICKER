@@ -226,14 +226,15 @@ if (scoreElement && recordElement) {
        СМЕНА ФОНА
     ========================= */
 
-    const backgrounds = [
-        "blue",
-        "white",
-        "purple",
-        "feathers",
-        "yellow",
-        "cere"
-    ];
+   const backgrounds = [
+    "blue",
+    "white",
+    "purple",
+    "feathers",
+    "yellow",
+    "cere",
+    "pink"
+];
 
     let currentBackground = backgrounds.indexOf(
         [...document.body.classList].find(bg => backgrounds.includes(bg))
