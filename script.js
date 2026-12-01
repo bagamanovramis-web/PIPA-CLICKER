@@ -335,6 +335,12 @@ let purchasedSkins = JSON.parse(
 );
 
 let activeSkin = localStorage.getItem("activeSkin") || "default";
+   // Украшения
+let purchasedDecorations = JSON.parse(
+    localStorage.getItem("purchasedDecorations") || "[]"
+);
+
+let activeDecoration = localStorage.getItem("activeDecoration") || "none";
 
 // Получение изображения
 function getSkinImage(id) {
