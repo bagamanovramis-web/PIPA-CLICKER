@@ -179,18 +179,18 @@ body.purple {
 body.yellow {
     background: linear-gradient(
         135deg,
-        #fef3c7,
-        #fcd98b,
-        #eab676
+        #f8edc9,
+        #efd69a,
+        #d9b879
     );
 }
 
 body.cere {
     background: linear-gradient(
         135deg,
-        #dbeafe,
-        #bfdbfe,
-        #60a5fa
+        #cbd9ed,
+        #a9c5e8,
+        #789ed0
     );
 }
 body.pink {
