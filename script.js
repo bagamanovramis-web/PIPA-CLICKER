@@ -575,7 +575,7 @@ if (!purchasedSkins.includes(activeSkin)) {
 }
 
 applySkin(activeSkin);
-
+    }
 /* =========================
    МИНИ-ИГРА
 ========================= */
