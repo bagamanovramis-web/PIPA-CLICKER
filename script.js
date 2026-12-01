@@ -518,72 +518,106 @@ if (scoreElement && recordElement) {
     /* =========================
        КАРТОЧКИ УКРАШЕНИЙ
     ========================= */
+function renderDecorations() {
+    const container = document.getElementById("shopDecorations");
+    const balance = document.getElementById("shopCoins");
 
-    function renderDecorations() {
-        const container = document.getElementById("shopDecorations");
-        const balance = document.getElementById("shopCoins");
+    if (!container) return;
 
-        if (!container) return;
+    if (balance) balance.textContent = clicks;
 
-        if (balance) {
-            balance.textContent = clicks;
-        }
+    const plusOwned = purchasedDecorations.includes("plus-one");
+    const plusActive = activeDecoration.includes("plus-one");
 
-        const owned = purchasedDecorations.includes("plus-one");
-        const active = activeDecoration === "plus-one";
+    const redOwned = purchasedDecorations.includes("red-pack");
+    const redActive = activeDecoration.includes("red-pack");
 
-        container.innerHTML = `
-            <h3>🎀 Украшения Пипы</h3>
+    container.innerHTML = `
+        <h3>🎀 Украшения Пипы</h3>
 
-            <div class="skin-grid">
-                <div class="skin-card">
-                    <div class="decoration-preview">+1</div>
+        <div class="skin-grid">
 
-                    <h4>✨ Летящие +1</h4>
+            <div class="skin-card">
+                <div class="decoration-preview">+1</div>
+                <h4>✨ Летящие +1</h4>
+                <p>5 000 кликов</p>
 
-                    <p>5 000 кликов</p>
-
-                   <button id="plusOneButton" class="decoration-button">
-                        ${!owned ? "Купить" : active ? "Снять" : "Надеть"}
-                    </button>
-                </div>
+                <button id="plusOneButton" class="decoration-button">
+                    ${!plusOwned ? "Купить" : plusActive ? "Снять" : "Надеть"}
+                </button>
             </div>
-        `;
 
-        document.getElementById("plusOneButton").addEventListener("click", () => {
+            <div class="skin-card">
+                <div class="decoration-preview red-pack-preview">
+                    RED PACK
+                </div>
+                <h4>🔥 RED PACK</h4>
+                <p>15 000 кликов</p>
 
-            if (purchasedDecorations.includes("plus-one")) {
+                <button id="redPackButton" class="decoration-button">
+                    ${!redOwned ? "Купить" : redActive ? "Снять" : "Надеть"}
+                </button>
+            </div>
 
-                activeDecoration = active ? "none" : "plus-one";
+        </div>
+    `;
 
+    // ЛЕТЯЩИЕ +1
+    document.getElementById("plusOneButton").addEventListener("click", () => {
+        if (plusOwned) {
+            if (plusActive) {
+                activeDecoration = activeDecoration.filter(item => item !== "plus-one");
             } else {
-
-                if (clicks < 5000) {
-                    alert("❌ Недостаточно кликов!");
-                    return;
-                }
-
-                clicks -= 5000;
-
-                purchasedDecorations.push("plus-one");
-                activeDecoration = "plus-one";
-
-                localStorage.setItem("clicks", clicks);
-
-                localStorage.setItem(
-                    "purchasedDecorations",
-                    JSON.stringify(purchasedDecorations)
-                );
-
-                scoreElement.textContent = clicks;
+                activeDecoration.push("plus-one");
+            }
+        } else {
+            if (clicks < 5000) {
+                alert("❌ Недостаточно кликов!");
+                return;
             }
 
-            localStorage.setItem("activeDecoration", activeDecoration);
+            clicks -= 5000;
+            purchasedDecorations.push("plus-one");
+            activeDecoration.push("plus-one");
+        }
 
-            renderDecorations();
-        });
+        saveDecorations();
+    });
+
+    // RED PACK
+    document.getElementById("redPackButton").addEventListener("click", () => {
+        if (redOwned) {
+            if (redActive) {
+                activeDecoration = activeDecoration.filter(item => item !== "red-pack");
+            } else {
+                activeDecoration.push("red-pack");
+            }
+        } else {
+            if (clicks < 15000) {
+                alert("❌ Недостаточно кликов!");
+                return;
+            }
+
+            clicks -= 15000;
+            purchasedDecorations.push("red-pack");
+            activeDecoration.push("red-pack");
+        }
+
+        saveDecorations();
+    });
+
+    function saveDecorations() {
+        localStorage.setItem("clicks", clicks);
+        localStorage.setItem("purchasedDecorations", JSON.stringify(purchasedDecorations));
+        localStorage.setItem("activeDecoration", JSON.stringify(activeDecoration));
+
+        scoreElement.textContent = clicks;
+
+        document.body.classList.toggle("red-pack", activeDecoration.includes("red-pack"));
+
+        renderDecorations();
     }
-
+}
     /* =========================
        ОТКРЫТИЕ МАГАЗИНА
     ========================= */
