@@ -399,6 +399,7 @@ activeDecoration = activeDecoration.filter(item =>
     purchasedDecorations.includes(item)
 );
 
+document.body.classList.toggle("red-pack", activeDecoration.includes("red-pack"));
     /* =========================
        ПОЛУЧЕНИЕ ИЗОБРАЖЕНИЯ
     ========================= */
