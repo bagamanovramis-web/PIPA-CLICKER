@@ -1061,7 +1061,7 @@ body.red-pack .game h1,
 body.red-pack .about h2,
 body.red-pack #aboutText,
 body.red-pack .version,
-body.red-pack .game p,
+body.red-pack .game p:not(#rank):not(#rankNotificationText),
 body.red-pack .game h2 {
     background: linear-gradient(
         135deg,
@@ -1101,4 +1101,11 @@ body.red-pack #promoActivate {
 body.red-pack .parrot-emoji {
     -webkit-text-fill-color: initial;
     background: none;
+}
+body.red-pack #rank,
+body.red-pack #rankNotification,
+body.red-pack #rankNotification * {
+    background: none;
+    -webkit-text-fill-color: initial;
+    color: inherit;
 }
