@@ -5,10 +5,12 @@
 
 const scoreElement = document.getElementById("score");
 const recordElement = document.getElementById("record");
+
 let soundEnabled = localStorage.getItem("pipaSound") !== "off";
 let currentLanguage = localStorage.getItem("pipaLanguage") || "ru";
 
 if (scoreElement && recordElement) {
+
     let clicks = Number(localStorage.getItem("clicks")) || 0;
     let record = Number(localStorage.getItem("record")) || 0;
     let totalClicks = Number(localStorage.getItem("totalClicks")) || 0;
@@ -29,10 +31,10 @@ if (scoreElement && recordElement) {
                 localStorage.setItem("queenRewardUsed", "yes");
                 modal.style.display = "flex";
 
-               if (video) {
-    video.muted = !soundEnabled;
-    video.play().catch(() => {});
-}
+                if (video) {
+                    video.muted = !soundEnabled;
+                    video.play().catch(() => {});
+                }
             }
         }
     }
@@ -51,28 +53,30 @@ if (scoreElement && recordElement) {
         }
     };
 
-    // Проверка при запуске
+    /* =========================
+       ЗВАНИЯ
+    ========================= */
 
     let currentRank = "";
 
     const rankElement = document.getElementById("rank");
 
-  const ranks = [
-    { clicks: 100000, ru: "💎 Правая лапа Пипы", en: "💎 Pipa's Right Hand" },
-    { clicks: 10000, ru: "🧹 Прислуга Пипы", en: "🧹 Pipa's Servant" },
-    { clicks: 5000, ru: "⭐ Легенда Пипы", en: "⭐ Pipa's Legend" },
-    { clicks: 1000, ru: "👑 Поклонник Королевы", en: "👑 Queen's Fan" },
-    { clicks: 500, ru: "🍎 Поставщик вкусняшек", en: "🍎 Treat Supplier" },
-    { clicks: 100, ru: "🌾 Любитель чумизы", en: "🌾 Chumiza Lover" },
-    { clicks: 1, ru: "🐥 Знакомый Пипы", en: "🐥 Pipa's Acquaintance" }
-];
+    const ranks = [
+        { clicks: 100000, ru: "💎 Правая лапа Пипы", en: "💎 Pipa's Right Hand" },
+        { clicks: 10000, ru: "🧹 Прислуга Пипы", en: "🧹 Pipa's Servant" },
+        { clicks: 5000, ru: "⭐ Легенда Пипы", en: "⭐ Pipa's Legend" },
+        { clicks: 1000, ru: "👑 Поклонник Королевы", en: "👑 Queen's Fan" },
+        { clicks: 500, ru: "🍎 Поставщик вкусняшек", en: "🍎 Treat Supplier" },
+        { clicks: 100, ru: "🌾 Любитель чумизы", en: "🌾 Chumiza Lover" },
+        { clicks: 1, ru: "🐥 Знакомый Пипы", en: "🐥 Pipa's Acquaintance" }
+    ];
 
-    // Звания
     function updateRank() {
         const rank = ranks.find(rank => totalClicks >= rank.clicks);
-const newRank = rank
-    ? (currentLanguage === "en" ? rank.en : rank.ru)
-    : (currentLanguage === "en" ? "🐣 Newbie" : "🐣 Новичок");
+
+        const newRank = rank
+            ? (currentLanguage === "en" ? rank.en : rank.ru)
+            : (currentLanguage === "en" ? "🐣 Newbie" : "🐣 Новичок");
 
         if (currentRank !== "" && currentRank !== newRank) {
             const notification = document.getElementById("rankNotification");
@@ -105,24 +109,69 @@ const newRank = rank
     ========================= */
 
     const clickSound = new Audio("pipa_chirp (1)-[AudioTrimmer.com].mp3");
+
+    /* =========================
+       ГНЕВ ПИПЫ
+    ========================= */
+
+    const angerImage = new Image();
+    angerImage.src = "./Сердитый волнистый попугай в красном наряде (1).png";
+
+    function triggerPipaAnger() {
+        const pipaImage = document.querySelector(".pipa-button img");
+
+        if (!pipaImage) return;
+
+        const originalImage = pipaImage.src;
+
+        function showAnger() {
+            pipaImage.src = angerImage.src;
+
+            clicks = Math.max(0, clicks - 1000);
+
+            localStorage.setItem("clicks", clicks);
+            scoreElement.textContent = clicks;
+
+            if (soundEnabled) {
+                const angerSound = new Audio(
+                    "21775805516323 (online-audio-converter (mp3cut.net).mp3"
+                );
+
+                angerSound.play().catch(() => {});
+            }
+
+            setTimeout(() => {
+                pipaImage.src = originalImage;
+            }, 2000);
+        }
+
+        if (angerImage.complete && angerImage.naturalWidth > 0) {
+            showAnger();
+        } else {
+            angerImage.onload = showAnger;
+        }
+    }
+
     /* =========================
        КЛИК ПО ПИПЕ
     ========================= */
 
     window.clickButton = function() {
+
         if (soundEnabled) {
             const sound = clickSound.cloneNode();
             sound.play().catch(() => {});
         }
-       clicks++;
 
-const angerTriggered = Math.random() < 0.0005;
+        clicks++;
 
-if (angerTriggered) {
-    triggerPipaAnger();
-}
+        const angerTriggered = Math.random() < 0.0005;
 
-totalClicks++;
+        if (angerTriggered) {
+            triggerPipaAnger();
+        }
+
+        totalClicks++;
 
         localStorage.setItem("totalClicks", totalClicks);
 
@@ -138,60 +187,30 @@ totalClicks++;
         localStorage.setItem("clicks", clicks);
         scoreElement.textContent = clicks;
 
-        const pipaButton = document.querySelector(".pipa-button");
+        // Украшение «Летящие +1»
+        if (activeDecoration === "plus-one") {
+            const pipaButton = document.querySelector(".pipa-button");
 
-    if (activeDecoration === "plus-one") {
-    const pipaButton = document.querySelector(".pipa-button");
+            if (pipaButton) {
+                const plus = document.createElement("span");
 
-    if (pipaButton) {
-        const plus = document.createElement("span");
-        plus.className = "plus-one";
-        plus.textContent = "+1";
+                plus.className = "plus-one";
+                plus.textContent = "+1";
 
-        const direction = Math.random() < 0.5 ? -1 : 1;
-        plus.style.setProperty("--fly-x", direction * 70 + "px");
+                const direction = Math.random() < 0.5 ? -1 : 1;
 
-        pipaButton.appendChild(plus);
+                plus.style.setProperty(
+                    "--fly-x",
+                    direction * 70 + "px"
+                );
 
-        setTimeout(() => plus.remove(), 1000);
-    }
-}
-// ГНЕВ ПИПЫ — загрузка картинки и функция события
-const angerImage = new Image();
-angerImage.src = "./Сердитый волнистый попугай в красном наряде (1).png";
+                pipaButton.appendChild(plus);
 
-function triggerPipaAnger() {
-    const pipaButton = document.querySelector(".pipa-button img");
-
-    if (!pipaButton) return;
-
-    const originalImage = pipaButton.src;
-
-    function showAnger() {
-        pipaButton.src = angerImage.src;
-
-        clicks = Math.max(0, clicks - 1000);
-        localStorage.setItem("clicks", clicks);
-        scoreElement.textContent = clicks;
-
-        if (soundEnabled) {
-            const angerSound = new Audio(
-                "21775805516323 (online-audio-converter (mp3cut.net).mp3"
-            );
-            angerSound.play().catch(() => {});
+                setTimeout(() => plus.remove(), 1000);
+            }
         }
+    };
 
-        setTimeout(() => {
-            pipaButton.src = originalImage;
-        }, 2000);
-    }
-
-    if (angerImage.complete && angerImage.naturalWidth > 0) {
-        showAnger();
-    } else {
-        angerImage.onload = showAnger;
-    }
-}
     /* =========================
        СБРОС КЛИКОВ
     ========================= */
@@ -206,376 +225,438 @@ function triggerPipaAnger() {
     /* =========================
        СМЕНА ФОНА
     ========================= */
-const backgrounds = ["blue", "white", "purple", "feathers", "yellow", "cere"];
-let currentBackground = backgrounds.indexOf(
-    [...document.body.classList].find(bg => backgrounds.includes(bg))
-);
 
-if (currentBackground === -1) currentBackground = 0;
-window.changeBackground = function() {
-    currentBackground++;
+    const backgrounds = [
+        "blue",
+        "white",
+        "purple",
+        "feathers",
+        "yellow",
+        "cere"
+    ];
 
-    if (currentBackground >= backgrounds.length) {
+    let currentBackground = backgrounds.indexOf(
+        [...document.body.classList].find(bg => backgrounds.includes(bg))
+    );
+
+    if (currentBackground === -1) {
         currentBackground = 0;
     }
 
-    document.body.className = backgrounds[currentBackground];
-};
+    window.changeBackground = function() {
+        currentBackground++;
+
+        if (currentBackground >= backgrounds.length) {
+            currentBackground = 0;
+        }
+
+        document.body.className = backgrounds[currentBackground];
+    };
 
     /* =========================
        ПРОМОКОДЫ
     ========================= */
-let promoMessageTimer;
 
-window.activatePromo = function() {
-    const input = document.getElementById("promoInput");
-    const message = document.getElementById("promoMessage");
+    let promoMessageTimer;
 
-    if (!input || !message) return;
+    window.activatePromo = function() {
+        const input = document.getElementById("promoInput");
+        const message = document.getElementById("promoMessage");
 
-    const code = input.value.trim().toUpperCase();
+        if (!input || !message) return;
 
-    function showPromoMessage(text) {
-        message.textContent = text;
+        const code = input.value.trim().toUpperCase();
 
-        clearTimeout(promoMessageTimer);
+        function showPromoMessage(text) {
+            message.textContent = text;
 
-        promoMessageTimer = setTimeout(() => {
-            message.textContent = "";
-        }, 2500);
-    }
+            clearTimeout(promoMessageTimer);
 
-    const promoCodes = {
-        "PIPA67": {
-            clicks: 6767,
-            message: "🎉 Получено 6767 кликов!"
-        },
-        "PIPA100": {
-            clicks: 10000,
-            message: "👑 Получено 10 000 кликов!"
-        },
-        "PIPA2027": {
-            clicks: 2027,
-            message: "🎊 Получено 2027 кликов!"
-        },
-        "PIPA^&": {
-            clicks: 676767,
-            message: "👑 Активирован секретный промокод"
+            promoMessageTimer = setTimeout(() => {
+                message.textContent = "";
+            }, 2500);
         }
+
+        const promoCodes = {
+            "PIPA67": {
+                clicks: 6767,
+                message: "🎉 Получено 6767 кликов!"
+            },
+            "PIPA100": {
+                clicks: 10000,
+                message: "👑 Получено 10 000 кликов!"
+            },
+            "PIPA2027": {
+                clicks: 2027,
+                message: "🎊 Получено 2027 кликов!"
+            },
+            "PIPA^&": {
+                clicks: 676767,
+                message: "👑 Активирован секретный промокод"
+            }
+        };
+
+        if (!promoCodes[code]) {
+            showPromoMessage("❌ Неверный промокод!");
+            return;
+        }
+
+        const storageKey = "promo_" + code;
+
+        if (localStorage.getItem(storageKey)) {
+            showPromoMessage("❌ Промокод уже использован!");
+            return;
+        }
+
+        const bonus = promoCodes[code].clicks;
+
+        clicks += bonus;
+        totalClicks += bonus;
+
+        localStorage.setItem("clicks", clicks);
+        localStorage.setItem("totalClicks", totalClicks);
+        localStorage.setItem(storageKey, "used");
+
+        checkQueenReward();
+
+        if (clicks > record) {
+            record = clicks;
+            localStorage.setItem("record", record);
+        }
+
+        scoreElement.textContent = clicks;
+        recordElement.textContent = record;
+
+        updateRank();
+
+        showPromoMessage(promoCodes[code].message);
+
+        input.value = "";
     };
 
-    if (!promoCodes[code]) {
-        showPromoMessage("❌ Неверный промокод!");
-        return;
-    }
+    /* =========================
+       МАГАЗИН СКИНОВ ПИПЫ
+    ========================= */
 
-    const storageKey = "promo_" + code;
-
-    if (localStorage.getItem(storageKey)) {
-        showPromoMessage("❌ Промокод уже использован!");
-        return;
-    }
-
-    const bonus = promoCodes[code].clicks;
-
-    clicks += bonus;
-    totalClicks += bonus;
-
-    localStorage.setItem("clicks", clicks);
-    localStorage.setItem("totalClicks", totalClicks);
-    localStorage.setItem(storageKey, "used");
-
-    checkQueenReward();
-
-    if (clicks > record) {
-        record = clicks;
-        localStorage.setItem("record", record);
-    }
-
-    scoreElement.textContent = clicks;
-    recordElement.textContent = record;
-
-    updateRank();
-
-    showPromoMessage(promoCodes[code].message);
-    input.value = "";
-};
- 
-
-/* =========================
-   МАГАЗИН СКИНОВ ПИПЫ
-========================= */
-
-const skins = [
-    {
-        id: "cool",
-        name: "😎 Крутая Пипа",
-        price: 5000,
-        image: "circular-glossy-button-badge-transparent.png"
-    },
-    {
-        id: "newyear",
-        name: "🎄 Новогодняя Пипа",
-        price: 10000,
-        image: "circular-glossy-button-badge-3-transparent.png"
-    },
-    {
-        id: "cyberpunk",
-        name: "💜 Киберпанк Пипа",
-        price: 20000,
-        image: "cool-cyberpunk-style-light-blue-transparent.png"
-    },
-    {
-        id: "queen",
-        name: "👑 Королева Пипа",
-        price: 67000,
-        image: "royal-budgie-crown-transparent.png"
-    }
-];
-
-let purchasedSkins = JSON.parse(
-    localStorage.getItem("purchasedSkins") || '["default"]'
-);
-
-let activeSkin = localStorage.getItem("activeSkin") || "default";
-
-// Украшения
-let purchasedDecorations = JSON.parse(
-    localStorage.getItem("purchasedDecorations") || "[]"
-);
-
-let activeDecoration = localStorage.getItem("activeDecoration") || "none";
-
-// Получение изображения
-function getSkinImage(id) {
-    if (id === "default") return "button_transparent.png";
-
-    const skin = skins.find(item => item.id === id);
-    return skin ? skin.image : "button_transparent.png";
-}
-
-// Применение скина
-function applySkin(id) {
-    activeSkin = id;
-    localStorage.setItem("activeSkin", id);
-
-    const image = document.querySelector(".pipa-button img");
-
-    if (image) {
-        image.src = getSkinImage(id);
-    }
-
-    renderSkins();
-}
-
-// Карточки скинов
-function renderSkins() {
-    const container = document.getElementById("shopSkins");
-    const balance = document.getElementById("shopCoins");
-
-    if (!container) return;
-
-    if (balance) {
-        balance.textContent = clicks;
-    }
-
-    const allSkins = [
+    const skins = [
         {
-            id: "default",
-            name: "🐦 Обычная Пипа",
-            price: 0,
-            image: "button_transparent.png"
+            id: "cool",
+            name: "😎 Крутая Пипа",
+            price: 5000,
+            image: "circular-glossy-button-badge-transparent.png"
         },
-        ...skins
+        {
+            id: "newyear",
+            name: "🎄 Новогодняя Пипа",
+            price: 10000,
+            image: "circular-glossy-button-badge-3-transparent.png"
+        },
+        {
+            id: "cyberpunk",
+            name: "💜 Киберпанк Пипа",
+            price: 20000,
+            image: "cool-cyberpunk-style-light-blue-transparent.png"
+        },
+        {
+            id: "queen",
+            name: "👑 Королева Пипа",
+            price: 67000,
+            image: "royal-budgie-crown-transparent.png"
+        }
     ];
 
-    container.innerHTML = `
-        <h3>🎨 Скины Пипы</h3>
-        <div class="skin-grid">
-            ${allSkins.map(skin => {
-                const owned = purchasedSkins.includes(skin.id);
-                const active = activeSkin === skin.id;
+    let purchasedSkins = JSON.parse(
+        localStorage.getItem("purchasedSkins") || '["default"]'
+    );
 
-                let buttonText;
+    let activeSkin = localStorage.getItem("activeSkin") || "default";
 
-                if (active) {
-                    buttonText = "Надет";
-                } else if (owned) {
-                    buttonText = "Надеть";
-                } else {
-                    buttonText = "Купить";
-                }
+    // Украшения
+    let purchasedDecorations = JSON.parse(
+        localStorage.getItem("purchasedDecorations") || "[]"
+    );
 
-                return `
-                    <div class="skin-card">
-                        <img src="${skin.image}" alt="${skin.name}">
-                        <h4>${skin.name}</h4>
-                        <p>
-                            ${skin.price === 0
-                                ? "Бесплатно"
-                                : skin.price.toLocaleString("ru-RU") + " кликов"}
-                        </p>
-                        <button
-                            class="skin-action"
-                            data-skin="${skin.id}"
-                            ${active ? "disabled" : ""}
-                        >
-                            ${buttonText}
-                        </button>
-                    </div>
-                `;
-            }).join("")}
-        </div>
-    `;
+    let activeDecoration = localStorage.getItem("activeDecoration") || "none";
 
-    container.querySelectorAll(".skin-action").forEach(button => {
-        button.addEventListener("click", () => {
-            const id = button.dataset.skin;
-            const skin = skins.find(item => item.id === id);
+    // Проверка сохранённого украшения
+    if (!purchasedDecorations.includes(activeDecoration)) {
+        activeDecoration = "none";
+    }
 
-            if (purchasedSkins.includes(id)) {
-                applySkin(id);
-                return;
-            }
+    /* =========================
+       ПОЛУЧЕНИЕ ИЗОБРАЖЕНИЯ
+    ========================= */
 
-            if (!skin || clicks < skin.price) {
-                alert("❌ Недостаточно кликов!");
-                return;
-            }
-
-            clicks -= skin.price;
-            purchasedSkins.push(id);
-
-            localStorage.setItem("clicks", clicks);
-            localStorage.setItem(
-                "purchasedSkins",
-                JSON.stringify(purchasedSkins)
-            );
-
-            scoreElement.textContent = clicks;
-
-            applySkin(id);
-        });
-    });
-}
-
-// Карточки украшений
-function renderDecorations() {
-    const container = document.getElementById("shopDecorations");
-    const balance = document.getElementById("shopCoins");
-
-    if (!container) return;
-
-    if (balance) balance.textContent = clicks;
-
-    const owned = purchasedDecorations.includes("plus-one");
-    const active = activeDecoration === "plus-one";
-
-    container.innerHTML = `
-        <h3>🎀 Украшения Пипы</h3>
-
-        <div class="skin-grid">
-            <div class="skin-card">
-                <div class="decoration-preview">+1</div>
-                <h4>✨ Летящие +1</h4>
-                <p>5 000 кликов</p>
-
-                <button id="plusOneButton">
-                    ${!owned ? "Купить" : active ? "Снять" : "Надеть"}
-                </button>
-            </div>
-        </div>
-    `;
-
-    document.getElementById("plusOneButton").addEventListener("click", () => {
-
-        if (purchasedDecorations.includes("plus-one")) {
-
-            activeDecoration = active ? "none" : "plus-one";
-
-        } else {
-
-            if (clicks < 5000) {
-                alert("❌ Недостаточно кликов!");
-                return;
-            }
-
-            clicks -= 5000;
-            purchasedDecorations.push("plus-one");
-            activeDecoration = "plus-one";
-
-            localStorage.setItem("clicks", clicks);
-
-            localStorage.setItem(
-                "purchasedDecorations",
-                JSON.stringify(purchasedDecorations)
-            );
-
-            scoreElement.textContent = clicks;
+    function getSkinImage(id) {
+        if (id === "default") {
+            return "button_transparent.png";
         }
 
-        localStorage.setItem("activeDecoration", activeDecoration);
+        const skin = skins.find(item => item.id === id);
 
-        renderDecorations();
-    });
-}
-
-// Открытие магазина
-window.openShop = function() {
-    const shop = document.getElementById("shopModal");
-
-    if (!shop) return;
-
-    shop.style.display = "flex";
-
-    renderSkins();
-    renderDecorations();
-
-    showShopTab(
-        "skins",
-        document.querySelectorAll(".shop-tab")[1]
-    );
-};
-
-// Закрытие магазина
-window.closeShop = function() {
-    const shop = document.getElementById("shopModal");
-
-    if (shop) {
-        shop.style.display = "none";
+        return skin ? skin.image : "button_transparent.png";
     }
-};
 
-// Переключение вкладок
-window.showShopTab = function(tab, button) {
-    const sections = {
-        upgrades: document.getElementById("shopUpgrades"),
-        skins: document.getElementById("shopSkins"),
-        decorations: document.getElementById("shopDecorations")
+    /* =========================
+       ПРИМЕНЕНИЕ СКИНА
+    ========================= */
+
+    function applySkin(id) {
+        activeSkin = id;
+
+        localStorage.setItem("activeSkin", id);
+
+        const image = document.querySelector(".pipa-button img");
+
+        if (image) {
+            image.src = getSkinImage(id);
+        }
+
+        renderSkins();
+    }
+
+    /* =========================
+       КАРТОЧКИ СКИНОВ
+    ========================= */
+
+    function renderSkins() {
+        const container = document.getElementById("shopSkins");
+        const balance = document.getElementById("shopCoins");
+
+        if (!container) return;
+
+        if (balance) {
+            balance.textContent = clicks;
+        }
+
+        const allSkins = [
+            {
+                id: "default",
+                name: "🐦 Обычная Пипа",
+                price: 0,
+                image: "button_transparent.png"
+            },
+            ...skins
+        ];
+
+        container.innerHTML = `
+            <h3>🎨 Скины Пипы</h3>
+
+            <div class="skin-grid">
+                ${allSkins.map(skin => {
+                    const owned = purchasedSkins.includes(skin.id);
+                    const active = activeSkin === skin.id;
+
+                    let buttonText;
+
+                    if (active) {
+                        buttonText = "Надет";
+                    } else if (owned) {
+                        buttonText = "Надеть";
+                    } else {
+                        buttonText = "Купить";
+                    }
+
+                    return `
+                        <div class="skin-card">
+                            <img src="${skin.image}" alt="${skin.name}">
+                            <h4>${skin.name}</h4>
+
+                            <p>
+                                ${skin.price === 0
+                                    ? "Бесплатно"
+                                    : skin.price.toLocaleString("ru-RU") + " кликов"}
+                            </p>
+
+                            <button
+                                class="skin-action"
+                                data-skin="${skin.id}"
+                                ${active ? "disabled" : ""}
+                            >
+                                ${buttonText}
+                            </button>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+
+        container.querySelectorAll(".skin-action").forEach(button => {
+            button.addEventListener("click", () => {
+                const id = button.dataset.skin;
+                const skin = skins.find(item => item.id === id);
+
+                if (purchasedSkins.includes(id)) {
+                    applySkin(id);
+                    return;
+                }
+
+                if (!skin || clicks < skin.price) {
+                    alert("❌ Недостаточно кликов!");
+                    return;
+                }
+
+                clicks -= skin.price;
+
+                purchasedSkins.push(id);
+
+                localStorage.setItem("clicks", clicks);
+
+                localStorage.setItem(
+                    "purchasedSkins",
+                    JSON.stringify(purchasedSkins)
+                );
+
+                scoreElement.textContent = clicks;
+
+                applySkin(id);
+            });
+        });
+    }
+
+    /* =========================
+       КАРТОЧКИ УКРАШЕНИЙ
+    ========================= */
+
+    function renderDecorations() {
+        const container = document.getElementById("shopDecorations");
+        const balance = document.getElementById("shopCoins");
+
+        if (!container) return;
+
+        if (balance) {
+            balance.textContent = clicks;
+        }
+
+        const owned = purchasedDecorations.includes("plus-one");
+        const active = activeDecoration === "plus-one";
+
+        container.innerHTML = `
+            <h3>🎀 Украшения Пипы</h3>
+
+            <div class="skin-grid">
+                <div class="skin-card">
+                    <div class="decoration-preview">+1</div>
+
+                    <h4>✨ Летящие +1</h4>
+
+                    <p>5 000 кликов</p>
+
+                    <button id="plusOneButton">
+                        ${!owned ? "Купить" : active ? "Снять" : "Надеть"}
+                    </button>
+                </div>
+            </div>
+        `;
+
+        document.getElementById("plusOneButton").addEventListener("click", () => {
+
+            if (purchasedDecorations.includes("plus-one")) {
+
+                activeDecoration = active ? "none" : "plus-one";
+
+            } else {
+
+                if (clicks < 5000) {
+                    alert("❌ Недостаточно кликов!");
+                    return;
+                }
+
+                clicks -= 5000;
+
+                purchasedDecorations.push("plus-one");
+                activeDecoration = "plus-one";
+
+                localStorage.setItem("clicks", clicks);
+
+                localStorage.setItem(
+                    "purchasedDecorations",
+                    JSON.stringify(purchasedDecorations)
+                );
+
+                scoreElement.textContent = clicks;
+            }
+
+            localStorage.setItem("activeDecoration", activeDecoration);
+
+            renderDecorations();
+        });
+    }
+
+    /* =========================
+       ОТКРЫТИЕ МАГАЗИНА
+    ========================= */
+
+    window.openShop = function() {
+        const shop = document.getElementById("shopModal");
+
+        if (!shop) return;
+
+        shop.style.display = "flex";
+
+        renderSkins();
+        renderDecorations();
+
+        showShopTab(
+            "skins",
+            document.querySelectorAll(".shop-tab")[1]
+        );
     };
 
-    Object.values(sections).forEach(section => {
-        if (section) section.style.display = "none";
-    });
+    /* =========================
+       ЗАКРЫТИЕ МАГАЗИНА
+    ========================= */
 
-    if (sections[tab]) {
-        sections[tab].style.display = "block";
+    window.closeShop = function() {
+        const shop = document.getElementById("shopModal");
+
+        if (shop) {
+            shop.style.display = "none";
+        }
+    };
+
+    /* =========================
+       ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+    ========================= */
+
+    window.showShopTab = function(tab, button) {
+        const sections = {
+            upgrades: document.getElementById("shopUpgrades"),
+            skins: document.getElementById("shopSkins"),
+            decorations: document.getElementById("shopDecorations")
+        };
+
+        Object.values(sections).forEach(section => {
+            if (section) {
+                section.style.display = "none";
+            }
+        });
+
+        if (sections[tab]) {
+            sections[tab].style.display = "block";
+        }
+
+        document.querySelectorAll(".shop-tab").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        if (button) {
+            button.classList.add("active");
+        }
+    };
+
+    /* =========================
+       ВОССТАНОВЛЕНИЕ СКИНА
+    ========================= */
+
+    if (!purchasedSkins.includes(activeSkin)) {
+        activeSkin = "default";
     }
 
-    document.querySelectorAll(".shop-tab").forEach(item => {
-        item.classList.remove("active");
-    });
+    applySkin(activeSkin);
 
-    if (button) button.classList.add("active");
-};
-
-// Восстановление выбранного скина
-if (!purchasedSkins.includes(activeSkin)) {
-    activeSkin = "default";
 }
 
-applySkin(activeSkin);
-    }
 /* =========================
    МИНИ-ИГРА
 ========================= */
@@ -583,11 +664,13 @@ applySkin(activeSkin);
 const miniArea = document.getElementById("miniGameArea");
 
 if (miniArea) {
+
     const miniPipa = document.getElementById("miniPipa");
     const miniScoreText = document.getElementById("miniScore");
     const startMiniButton = document.getElementById("startMiniGame");
 
     let miniScore = 0;
+
     const eatingSound = new Audio("pipa_chirp (1)-[AudioTrimmer.com].mp3");
 
     let miniRunning = false;
@@ -595,7 +678,8 @@ if (miniArea) {
     let gameTimer;
     let fallTimers = [];
 
-    // Движение Пипы
+    /* Движение Пипы */
+
     function movePipa(event) {
         if (!miniRunning) return;
 
@@ -613,7 +697,8 @@ if (miniArea) {
 
     miniArea.addEventListener("pointermove", movePipa);
 
-    // Создание предметов
+    /* Создание предметов */
+
     function createItem() {
         if (!miniRunning) return;
 
@@ -645,6 +730,7 @@ if (miniArea) {
         let y = 0;
 
         const fallTimer = setInterval(() => {
+
             if (!miniRunning) {
                 clearInterval(fallTimer);
                 item.remove();
@@ -682,12 +768,14 @@ if (miniArea) {
                 clearInterval(fallTimer);
                 item.remove();
             }
+
         }, 20);
 
         fallTimers.push(fallTimer);
     }
 
-    // Очистка предметов
+    /* Очистка предметов */
+
     function clearItems() {
         fallTimers.forEach(timer => clearInterval(timer));
         fallTimers = [];
@@ -695,16 +783,19 @@ if (miniArea) {
         miniArea.querySelectorAll("div").forEach(item => item.remove());
     }
 
-    // Остановка игры
+    /* Остановка игры */
+
     function stopGame() {
         miniRunning = false;
 
         clearInterval(spawnTimer);
         clearTimeout(gameTimer);
+
         clearItems();
     }
 
-    // Конец игры
+    /* Конец игры */
+
     function endGame() {
         stopGame();
 
@@ -713,8 +804,10 @@ if (miniArea) {
         alert("Пипа поймала какашку! Очки: " + miniScore);
     }
 
-    // Начало игры
+    /* Начало игры */
+
     startMiniButton.addEventListener("click", () => {
+
         if (miniRunning) return;
 
         clearItems();
@@ -723,11 +816,13 @@ if (miniArea) {
         miniScoreText.textContent = "0";
 
         miniRunning = true;
+
         startMiniButton.textContent = "Игра идёт!";
 
         spawnTimer = setInterval(createItem, 1000);
 
         gameTimer = setTimeout(() => {
+
             if (miniRunning) {
                 stopGame();
 
@@ -735,9 +830,11 @@ if (miniArea) {
 
                 alert("Время вышло! Очки: " + miniScore);
             }
+
         }, 30000);
     });
 }
+
 /* =========================
    МЕНЮ НАСТРОЕК
 ========================= */
@@ -749,6 +846,7 @@ const applySettings = document.getElementById("applySettings");
 
 const languageSelect = document.getElementById("languageSelect");
 const soundSelect = document.getElementById("soundSelect");
+
 if (languageSelect) {
     languageSelect.value =
         localStorage.getItem("pipaLanguage") || "ru";
@@ -773,18 +871,27 @@ if (closeSettings && settingsModal) {
 
 if (applySettings) {
     applySettings.addEventListener("click", () => {
-        localStorage.setItem("pipaLanguage", languageSelect.value);
-       changeLanguage(languageSelect.value);
-        localStorage.setItem("pipaSound", soundSelect.value);
-       soundEnabled = soundSelect.value === "on";
+
+        if (languageSelect) {
+            localStorage.setItem("pipaLanguage", languageSelect.value);
+            changeLanguage(languageSelect.value);
+        }
+
+        if (soundSelect) {
+            localStorage.setItem("pipaSound", soundSelect.value);
+            soundEnabled = soundSelect.value === "on";
+        }
+
         settingsModal.style.display = "none";
     });
 }
+
 /* =========================
    ПЕРЕВОД ИНТЕРФЕЙСА
 ========================= */
 
 function changeLanguage(lang) {
+
     currentLanguage = lang;
 
     const translations = {
@@ -810,6 +917,7 @@ function changeLanguage(lang) {
             queenTitle: "👑 КОРОЛЕВА ПИПА ПОЗДРАВЛЯЕТ ТЕБЯ!",
             queenText: "🎉 Ты набрал 10 000 общих кликов!"
         },
+
         en: {
             aboutTitle: "About Pipa 🦜",
             aboutText: "Pipa is a budgie and the main character of this game. She loves millet, her stand and fruit. Pipa inspired me to create this clicker!",
@@ -836,28 +944,42 @@ function changeLanguage(lang) {
 
     const t = translations[lang] || translations.ru;
 
-    document.getElementById("aboutTitle").textContent = t.aboutTitle;
-    document.getElementById("aboutText").textContent = t.aboutText;
-    document.getElementById("resetButton").textContent = t.reset;
-    document.querySelector(".stats-button span").textContent = t.stats;
-    document.getElementById("backgroundButton").textContent = t.background;
-    document.getElementById("mainTitle").textContent = t.title;
-    document.getElementById("mainSubtitle").textContent = t.subtitle;
-    document.getElementById("recordLabel").textContent = t.record;
-    document.getElementById("feedButton").textContent = t.feed;
-    document.getElementById("promoInput").placeholder = t.promoPlaceholder;
-    document.getElementById("promoActivate").textContent = t.promoActivate;
-    document.getElementById("settingsTitle").textContent = t.settingsTitle;
-    document.getElementById("languageLabel").textContent = t.language;
-    document.getElementById("soundLabel").textContent = t.sound;
-    document.getElementById("soundOn").textContent = t.soundOn;
-    document.getElementById("soundOff").textContent = t.soundOff;
-    document.getElementById("applySettings").textContent = t.apply;
-    document.getElementById("closeSettings").textContent = t.close;
-    document.getElementById("queenTitle").textContent = t.queenTitle;
-    document.getElementById("queenText").textContent = t.queenText;
-   document.getElementById("rankNotificationTitle").textContent =
-    lang === "en" ? "🎉 NEW RANK!" : "🎉 НОВОЕ ЗВАНИЕ!";
+    const setText = (id, value) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    };
+
+    setText("aboutTitle", t.aboutTitle);
+    setText("aboutText", t.aboutText);
+    setText("resetButton", t.reset);
+
+    const statsLabel = document.querySelector(".stats-button span");
+    if (statsLabel) statsLabel.textContent = t.stats;
+
+    setText("backgroundButton", t.background);
+    setText("mainTitle", t.title);
+    setText("mainSubtitle", t.subtitle);
+    setText("recordLabel", t.record);
+    setText("feedButton", t.feed);
+
+    const promoInput = document.getElementById("promoInput");
+    if (promoInput) promoInput.placeholder = t.promoPlaceholder;
+
+    setText("promoActivate", t.promoActivate);
+    setText("settingsTitle", t.settingsTitle);
+    setText("languageLabel", t.language);
+    setText("soundLabel", t.sound);
+    setText("soundOn", t.soundOn);
+    setText("soundOff", t.soundOff);
+    setText("applySettings", t.apply);
+    setText("closeSettings", t.close);
+    setText("queenTitle", t.queenTitle);
+    setText("queenText", t.queenText);
+
+    setText(
+        "rankNotificationTitle",
+        lang === "en" ? "🎉 NEW RANK!" : "🎉 НОВОЕ ЗВАНИЕ!"
+    );
 }
 
 changeLanguage(currentLanguage);
