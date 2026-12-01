@@ -197,8 +197,25 @@ body.cere {
     font-size: 28px;
     font-weight: bold;
     pointer-events: none;
-    animation: fly-up 0.7s forwards;
     z-index: 10;
+    animation: random-fly 1s ease-out forwards;
+}
+
+@keyframes random-fly {
+    0% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+
+    45% {
+        transform: translate(calc(-50% + var(--fly-x)), -65px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(calc(-50% + var(--fly-x)), 35px);
+        opacity: 0;
+    }
 }
 
 @keyframes fly-up {
