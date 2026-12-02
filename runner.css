@@ -57,7 +57,11 @@ h1 {
     bottom: 25px;
     font-size: 48px;
 }
-
+#pipa img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
 /* ЗЕМЛЯ */
 #ground {
     position: absolute;
