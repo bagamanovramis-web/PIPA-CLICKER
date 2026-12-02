@@ -151,7 +151,60 @@ if (scoreElement && recordElement) {
             angerImage.onload = showAnger;
         }
     }
+/* =========================
+   УЛУЧШЕНИЯ КЛИКЕРА
+========================= */
 
+window.clickMultiplier =
+    Number(localStorage.getItem("clickMultiplier")) || 1;
+
+window.buyUpgrade = function(multiplier) {
+    const prices = {
+        2: 1000,
+        3: 5000,
+        5: 15000,
+        10: 50000
+    };
+
+    const price = prices[multiplier];
+    const message = document.getElementById("upgradeMessage");
+
+    if (!price || multiplier <= window.clickMultiplier) return;
+
+    if (clicks < price) {
+        if (message) message.textContent = "Недостаточно кликов!";
+        return;
+    }
+
+    clicks -= price;
+    window.clickMultiplier = multiplier;
+
+    localStorage.setItem("clicks", clicks);
+    localStorage.setItem("clickMultiplier", multiplier);
+
+    scoreElement.textContent = clicks;
+
+    const shopCoins = document.getElementById("shopCoins");
+    if (shopCoins) shopCoins.textContent = clicks;
+
+    if (message) {
+        message.textContent = "Улучшение ×" + multiplier + " куплено!";
+    }
+
+    renderUpgrades();
+};
+
+window.renderUpgrades = function() {
+    document.querySelectorAll("#shopUpgrades [data-upgrade]").forEach(button => {
+        const level = Number(button.dataset.upgrade);
+        const bought = level <= window.clickMultiplier;
+
+        button.textContent = bought ? "Куплено" : "Купить";
+        button.disabled = bought;
+    });
+};
+
+renderUpgrades();
     /* =========================
        КЛИК ПО ПИПЕ
     ========================= */
@@ -163,8 +216,7 @@ if (scoreElement && recordElement) {
             sound.play().catch(() => {});
         }
 
-        clicks++;
-
+     clicks += window.clickMultiplier;
         const angerTriggered = Math.random() < 0.0005;
 
         if (angerTriggered) {
@@ -195,7 +247,7 @@ if (scoreElement && recordElement) {
                 const plus = document.createElement("span");
 
                 plus.className = "plus-one";
-                plus.textContent = "+1";
+plus.textContent = "+" + window.clickMultiplier;
 
                 const direction = Math.random() < 0.5 ? -1 : 1;
 
