@@ -48,6 +48,7 @@ h1 {
     background: linear-gradient(#bfdbfe, #eff6ff);
     border: 3px solid #818cf8;
     border-radius: 15px;
+    touch-action: none;
 }
 
 /* ПИПА */
