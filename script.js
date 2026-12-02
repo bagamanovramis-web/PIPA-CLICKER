@@ -205,6 +205,53 @@ window.renderUpgrades = function() {
 };
 
 renderUpgrades();
+   /* =========================
+   СУПЕРПРЫЖОК
+========================= */
+
+window.buyJumpUpgrade = function() {
+    const price = 50000;
+    const button = document.getElementById("buyJumpUpgradeButton");
+
+    if (localStorage.getItem("jumpUpgradePurchased") === "true") {
+        return;
+    }
+
+    if (clicks < price) {
+        document.getElementById("upgradeMessage").textContent =
+            "Недостаточно кликов!";
+        return;
+    }
+
+    clicks -= price;
+
+    localStorage.setItem("clicks", clicks);
+    localStorage.setItem("jumpUpgradePurchased", "true");
+
+    scoreElement.textContent = clicks;
+
+    const shopCoins = document.getElementById("shopCoins");
+    if (shopCoins) shopCoins.textContent = clicks;
+
+    document.getElementById("upgradeMessage").textContent =
+        "🪽 Суперпрыжок куплен!";
+
+    updateJumpUpgradeButton();
+};
+
+window.updateJumpUpgradeButton = function() {
+    const button = document.getElementById("buyJumpUpgradeButton");
+
+    if (!button) return;
+
+    const purchased =
+        localStorage.getItem("jumpUpgradePurchased") === "true";
+
+    button.textContent = purchased ? "Куплено" : "Купить";
+    button.disabled = purchased;
+};
+
+updateJumpUpgradeButton();
     /* =========================
        КЛИК ПО ПИПЕ
     ========================= */
