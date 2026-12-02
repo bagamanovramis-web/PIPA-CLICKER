@@ -1153,3 +1153,29 @@ body.red-pack #shopButton {
     text-align: center;
     box-sizing: border-box;
 }
+/* КНОПКИ МАГАЗИНА УЛУЧШЕНИЙ */
+#shopUpgrades .skin-card button {
+    width: 100%;
+    padding: 11px 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#shopUpgrades .skin-card button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+#shopUpgrades .skin-card button:disabled {
+    background: #64748b;
+    color: #e2e8f0;
+    cursor: default;
+    opacity: 0.8;
+}
