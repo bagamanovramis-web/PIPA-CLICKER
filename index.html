@@ -71,13 +71,6 @@
 </div>
     </div>
 </div>
-
-<div class="promo-box">
-    <input type="text" id="promoInput" placeholder="Промокод">
-    <button id="promoActivate" onclick="activatePromo()">Активировать</button>
-    <p id="promoMessage"></p>
-</div>
-
 <div class="version">Pipa Clicker v0.9</div>
 
 <button id="settingsButton" class="settings-button">⚙️</button>
@@ -98,7 +91,18 @@
             <option id="soundOn" value="on">Включён</option>
             <option id="soundOff" value="off">Выключен</option>
         </select>
+<!-- ПРОМОКОДЫ В НАСТРОЙКАХ -->
+<div class="settings-promo">
+    <h3>🎟 Промокоды</h3>
 
+    <input type="text" id="promoInput" placeholder="Введи промокод">
+
+    <button id="promoActivate" onclick="activatePromo()">
+        Активировать
+    </button>
+
+    <p id="promoMessage"></p>
+</div>
         <button id="applySettings">Применить</button>
         <button id="closeSettings">Закрыть</button>
     </div>
