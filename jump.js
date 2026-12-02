@@ -11,68 +11,133 @@ let score = 0;
 let bestScore = Number(localStorage.getItem("jumpBest")) || 0;
 
 let playing = false;
-let pipaY = 30;
+let pipaX = 0;
+let pipaY = 0;
 let velocity = 0;
+
 let platforms = [];
+let topPlatformY = 0;
+let topPlatformX = 0;
+
 let animationId;
 let lastTime = 0;
 
 const gravity = 0.45;
 const jumpPower = 12;
+const moveSpeed = 5;
+
+const pipaWidth = 58;
+const platformWidth = 85;
+const platformHeight = 12;
+
+const keys = {};
 
 bestElement.textContent = bestScore;
 
-/* СОЗДАНИЕ ПЛАТФОРМ */
+/* СОЗДАНИЕ ПЛАТФОРМЫ */
 function createPlatform(x, y) {
-    const platform = document.createElement("div");
+    const element = document.createElement("div");
 
-    platform.className = "platform";
-    platform.style.left = x + "px";
-    platform.style.bottom = y + "px";
+    element.className = "platform";
+    element.style.left = x + "px";
+    element.style.bottom = y + "px";
 
-    game.appendChild(platform);
+    game.appendChild(element);
 
     platforms.push({
-        element: platform,
-        x: x,
-        y: y
+        element,
+        x,
+        y
     });
+}
+
+/* СОЗДАНИЕ НОВЫХ ПЛАТФОРМ */
+function generatePlatforms() {
+    while (topPlatformY < game.clientHeight + 100) {
+        topPlatformY += 95;
+
+        const change = Math.random() * 200 - 100;
+
+        topPlatformX = Math.max(
+            0,
+            Math.min(
+                game.clientWidth - platformWidth,
+                topPlatformX + change
+            )
+        );
+
+        createPlatform(topPlatformX, topPlatformY);
+    }
 }
 
 /* ПОДГОТОВКА ИГРЫ */
 function prepareGame() {
-    platforms.forEach(p => p.element.remove());
+    platforms.forEach(platform => {
+        platform.element.remove();
+    });
+
     platforms = [];
 
-    pipaY = 30;
-    velocity = 0;
     score = 0;
+    velocity = jumpPower;
+
+    pipaX = (game.clientWidth - pipaWidth) / 2;
+
+    topPlatformX = pipaX - 13;
+    topPlatformY = 15;
+
+    createPlatform(topPlatformX, topPlatformY);
+
+    pipaY = topPlatformY + platformHeight;
+
+    generatePlatforms();
 
     scoreElement.textContent = score;
+
+    pipa.style.left = pipaX + "px";
+    pipa.style.transform = "none";
     pipa.style.bottom = pipaY + "px";
-
-    createPlatform(130, 15);
-    createPlatform(40, 100);
-    createPlatform(230, 190);
-    createPlatform(100, 280);
-    createPlatform(260, 370);
 }
 
-/* ПРЫЖОК */
-function jump() {
-    if (!playing) return;
+/* УПРАВЛЕНИЕ ПИПОЙ */
+function movePipa(event) {
+    const rect = game.getBoundingClientRect();
 
-    if (pipaY <= 65) {
-        velocity = jumpPower;
+    pipaX = event.clientX - rect.left - pipaWidth / 2;
+
+    pipaX = Math.max(
+        0,
+        Math.min(game.clientWidth - pipaWidth, pipaX)
+    );
+}
+
+game.addEventListener("pointerdown", movePipa);
+
+game.addEventListener("pointermove", event => {
+    if (event.pointerType === "touch" || event.buttons > 0) {
+        movePipa(event);
     }
-}
+});
 
-jumpButton.addEventListener("click", jump);
-
-document.addEventListener("keydown", function(event) {
-    if (event.code === "Space" || event.code === "ArrowUp") {
+/* КЛАВИАТУРА */
+document.addEventListener("keydown", event => {
+    if (
+        ["ArrowLeft", "ArrowRight", "Space", "ArrowUp"].includes(event.code)
+    ) {
         event.preventDefault();
-        jump();
+    }
+
+    keys[event.code] = true;
+});
+
+document.addEventListener("keyup", event => {
+    keys[event.code] = false;
+});
+
+/* ДОПОЛНИТЕЛЬНЫЙ ПРЫЖОК */
+jumpButton.addEventListener("click", () => {
+    if (playing) {
+        velocity = jumpPower;
     }
 });
 
@@ -83,8 +148,10 @@ function startGame() {
     prepareGame();
 
     playing = true;
-    message.textContent = "Пипа, прыгай выше!";
     lastTime = 0;
+
+    message.textContent =
+        "Пипа прыгает сама! Управляй стрелками или пальцем.";
 
     animationId = requestAnimationFrame(gameLoop);
 }
@@ -95,54 +162,69 @@ startButton.addEventListener("click", startGame);
 function gameLoop(time) {
     if (!playing) return;
 
-    const delta = lastTime ? Math.min((time - lastTime) / 16.67, 2) : 1;
+    const delta = lastTime
+        ? Math.min((time - lastTime) / 16.67, 2)
+        : 1;
+
     lastTime = time;
+
+    /* ДВИЖЕНИЕ ВЛЕВО И ВПРАВО */
+    if (keys["ArrowLeft"] || keys["KeyA"]) {
+        pipaX -= moveSpeed * delta;
+    }
+
+    if (keys["ArrowRight"] || keys["KeyD"]) {
+        pipaX += moveSpeed * delta;
+    }
+
+    pipaX = Math.max(
+        0,
+        Math.min(game.clientWidth - pipaWidth, pipaX)
+    );
+
+    /* ФИЗИКА ПРЫЖКА */
+    const oldY = pipaY;
 
     velocity -= gravity * delta;
     pipaY += velocity * delta;
 
-    /* ПАДЕНИЕ НА ПЛАТФОРМЫ */
+    /* АВТОМАТИЧЕСКИЙ ОТСКОК ОТ ПЛАТФОРМ */
     if (velocity < 0) {
-        platforms.forEach(platform => {
-            const pipaBottom = pipaY;
-            const pipaTop = pipaY + 58;
+        for (const platform of platforms) {
+            const platformTop = platform.y + platformHeight;
 
-            if (
-                pipaBottom <= platform.y + 12 &&
-                pipaBottom >= platform.y &&
-                pipaTop > platform.y &&
-                platform.x < game.clientWidth / 2 + 60 &&
-                platform.x + 85 > game.clientWidth / 2 - 60
-            ) {
+            const horizontalCollision =
+                pipaX + pipaWidth > platform.x &&
+                pipaX < platform.x + platformWidth;
+
+            const verticalCollision =
+                oldY >= platformTop &&
+                pipaY <= platformTop;
+
+            if (horizontalCollision && verticalCollision) {
+                pipaY = platformTop;
                 velocity = jumpPower;
+                break;
             }
-        });
+        }
     }
 
-    /* ПОДЪЁМ КАМЕРЫ */
+    /* ПРОКРУТКА ПОЛЯ ВВЕРХ */
     if (pipaY > 200) {
-        const shift = (pipaY - 200) * 0.04 * delta;
+        const shift = pipaY - 200;
 
-        pipaY -= shift;
+        pipaY = 200;
 
         platforms.forEach(platform => {
             platform.y -= shift;
             platform.element.style.bottom = platform.y + "px";
         });
 
+        topPlatformY -= shift;
+
         score += Math.floor(shift);
         scoreElement.textContent = score;
-
-        /* НОВЫЕ ПЛАТФОРМЫ */
-        if (platforms.length < 8) {
-            const x = Math.random() * (game.clientWidth - 85);
-            const highest = Math.max(...platforms.map(p => p.y));
-
-            createPlatform(x, highest + 90);
-        }
     }
-
-    pipa.style.bottom = pipaY + "px";
 
     /* УДАЛЕНИЕ СТАРЫХ ПЛАТФОРМ */
     platforms = platforms.filter(platform => {
@@ -150,8 +232,16 @@ function gameLoop(time) {
             platform.element.remove();
             return false;
         }
+
         return true;
     });
+
+    /* ДОБАВЛЕНИЕ НОВЫХ ПЛАТФОРМ */
+    generatePlatforms();
+
+    /* ОБНОВЛЕНИЕ ПОЗИЦИИ ПИПЫ */
+    pipa.style.left = pipaX + "px";
+    pipa.style.bottom = pipaY + "px";
 
     /* ПРОИГРЫШ */
     if (pipaY < -60) {
@@ -168,6 +258,7 @@ function endGame() {
 
     if (score > bestScore) {
         bestScore = score;
+
         localStorage.setItem("jumpBest", bestScore);
         bestElement.textContent = bestScore;
     }
