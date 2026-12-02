@@ -398,7 +398,11 @@ plus.textContent = "+" + window.clickMultiplier;
             "PIPA^&": {
                 clicks: 676767,
                 message: "👑 Активирован секретный промокод"
-            }
+            },
+             "PIPA1.0": {
+                clicks: 100000,
+                message: "👑 Активирован промокод релиза"
+             }
         };
 
         if (!promoCodes[code]) {
