@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipa Jump</title>
+    <link rel="stylesheet" href="jump.css">
+</head>
+<body>
+
+    <div class="jump-container">
+
+        <h1>🦜 Pipa Jump</h1>
+
+        <div class="game-info">
+            <span>Счёт: <b id="score">0</b></span>
+            <span>Рекорд: <b id="bestScore">0</b></span>
+        </div>
+
+        <div id="game">
+            <div id="pipa">
+                <img src="parrot_no_background.png" alt="Пипа">
+            </div>
+        </div>
+
+        <p id="message">Нажми «Играть», чтобы начать!</p>
+
+        <button id="startButton">Играть</button>
+        <button id="jumpButton">Прыжок</button>
+        <button onclick="location.href='index.html'">Назад</button>
+
+    </div>
+
+    <script src="jump.js"></script>
+</body>
+</html>
