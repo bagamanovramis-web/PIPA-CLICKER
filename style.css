@@ -1118,3 +1118,38 @@ body.red-pack #shopButton {
     color: white;
     border: none;
 }
+/* ПРОМОКОДЫ В НАСТРОЙКАХ */
+.settings-promo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.settings-promo h3 {
+    margin: 4px 0;
+    text-align: center;
+}
+
+.settings-promo input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 8px;
+}
+
+.settings-promo button {
+    width: 100%;
+    padding: 10px;
+}
+
+.settings-promo #promoMessage {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: center;
+    box-sizing: border-box;
+}
