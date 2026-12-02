@@ -662,9 +662,8 @@ body.feathers {
     position: fixed;
     left: 10px;
     bottom: 10px;
-    width: 290px;
-    height: 60px;
-    max-width: calc(100vw - 20px);
+    width: min(340px, calc(100vw - 20px));
+    height: 64px;
     box-sizing: border-box;
     display: flex;
     flex-wrap: nowrap;
@@ -680,7 +679,7 @@ body.feathers {
 .promo-box input {
     flex: 1;
     min-width: 0;
-    height: 36px;
+    height: 40px;
     padding: 8px;
     box-sizing: border-box;
     border: none;
@@ -688,8 +687,8 @@ body.feathers {
 }
 
 .promo-box button {
-    flex: 0 0 115px;
-    height: 36px;
+    flex: 0 0 120px;
+    height: 40px;
     padding: 5px;
     box-sizing: border-box;
     border-radius: 7px;
@@ -712,21 +711,6 @@ body.feathers {
     border-radius: 7px;
     box-sizing: border-box;
 }
-#promoMessage {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 0;
-    width: max-content;
-    max-width: calc(100vw - 20px);
-    margin: 0;
-    padding: 6px 9px;
-    font-size: 12px;
-    color: #fde68a;
-    background: rgba(15, 23, 42, 0.9);
-    border-radius: 7px;
-    box-sizing: border-box;
-}
-
     /* МИНИ-ИГРА */
 
     .mini-game {
