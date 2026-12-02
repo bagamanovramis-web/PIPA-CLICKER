@@ -657,22 +657,20 @@ body.feathers {
         font-size: 14px;
     }
 
- /* ПРОМОКОДЫ */
+/* ПРОМОКОДЫ */
 .promo-box {
     position: fixed;
     left: 10px;
     bottom: 10px;
-    right: auto;
-    top: auto;
+    width: 290px;
+    height: 60px;
+    max-width: calc(100vw - 20px);
+    box-sizing: border-box;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
     gap: 8px;
-    width: 290px;
-    max-width: calc(100vw - 20px);
-    box-sizing: border-box;
-    margin: 0;
-    padding: 10px;
+    padding: 8px 10px;
     background: rgba(15, 23, 42, 0.85);
     border: 1px solid rgba(147, 197, 253, 0.5);
     border-radius: 12px;
@@ -682,24 +680,38 @@ body.feathers {
 .promo-box input {
     flex: 1;
     min-width: 0;
-    width: 0;
-    padding: 9px;
+    height: 36px;
+    padding: 8px;
+    box-sizing: border-box;
     border: none;
     border-radius: 7px;
-    outline: none;
-    box-sizing: border-box;
 }
 
 .promo-box button {
-    flex-shrink: 0;
-    width: 115px;
-    padding: 9px 5px;
+    flex: 0 0 115px;
+    height: 36px;
+    padding: 5px;
+    box-sizing: border-box;
     border-radius: 7px;
     background: #2563eb;
     color: white;
     cursor: pointer;
 }
 
+#promoMessage {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    margin: 0;
+    padding: 6px 9px;
+    font-size: 12px;
+    color: #fde68a;
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 7px;
+    box-sizing: border-box;
+}
 #promoMessage {
     position: absolute;
     bottom: calc(100% + 6px);
