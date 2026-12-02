@@ -134,9 +134,16 @@ document.addEventListener("keyup", event => {
     keys[event.code] = false;
 });
 
-/* ДОПОЛНИТЕЛЬНЫЙ ПРЫЖОК */
+/* КНОПКА СУПЕРПРЫЖКА */
+const jumpUpgradePurchased =
+    localStorage.getItem("jumpUpgradePurchased") === "true";
+
+jumpButton.style.display = jumpUpgradePurchased
+    ? "inline-block"
+    : "none";
+
 jumpButton.addEventListener("click", () => {
-    if (playing) {
+    if (playing && jumpUpgradePurchased) {
         velocity = jumpPower;
     }
 });
