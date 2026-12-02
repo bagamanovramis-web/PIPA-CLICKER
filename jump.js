@@ -99,7 +99,9 @@ function prepareGame() {
     pipa.style.bottom = pipaY + "px";
 }
 
-/* УПРАВЛЕНИЕ ПИПОЙ */
+/* УПРАВЛЕНИЕ ПИПОЙ ПАЛЬЦЕМ */
+let activePointerId = null;
+
 function movePipa(event) {
     const rect = game.getBoundingClientRect();
 
@@ -111,14 +113,25 @@ function movePipa(event) {
     );
 }
 
-game.addEventListener("pointerdown", movePipa);
+game.addEventListener("pointerdown", event => {
+    activePointerId = event.pointerId;
+    game.setPointerCapture(event.pointerId);
+    movePipa(event);
+});
 
 game.addEventListener("pointermove", event => {
-    if (event.pointerType === "touch" || event.buttons > 0) {
+    if (event.pointerId === activePointerId) {
         movePipa(event);
     }
 });
 
+game.addEventListener("pointerup", () => {
+    activePointerId = null;
+});
+
+game.addEventListener("pointercancel", () => {
+    activePointerId = null;
+});
 /* КЛАВИАТУРА */
 document.addEventListener("keydown", event => {
     if (
